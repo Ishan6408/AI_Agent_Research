@@ -12,9 +12,110 @@ import {
   Cell
 } from 'recharts';
 import { useApiData } from '../../hooks/useApiData';
-import { ChartSkeleton, TableSkeleton, BackgroundRefreshBadge, RevalidateErrorBanner } from '../common/Skeleton';
+import { ChartSkeleton, TableSkeleton, RevalidateErrorBanner } from '../common/Skeleton';
+import { RefreshButton } from '../common/RefreshButton';
 
 const COLORS = ['#06b6d4', '#0ea5e9', '#3b82f6', '#6366f1', '#8b5cf6'];
+const CHART_MARGIN = { top: 12, right: 16, bottom: 4, left: 0 };
+const AXIS_TICK_STYLE = { fontSize: 11, fill: '#22d3ee', fillOpacity: 0.85 };
+
+interface WrappedTickProps {
+  x?: number | string;
+  y?: number | string;
+  payload?: { value?: string | number };
+}
+
+function splitLabelIntoLines(label: string): string[] {
+  const words = label.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 1) return words.length ? words : [label];
+  if (words.length === 2) return words;
+  const midpoint = Math.ceil(words.length / 2);
+  return [words.slice(0, midpoint).join(' '), words.slice(midpoint).join(' ')];
+}
+
+function WrappedXAxisTick({ x = 0, y = 0, payload }: WrappedTickProps) {
+  const raw = String(payload?.value ?? '');
+  const lines = splitLabelIntoLines(raw);
+  const numX = Number(x);
+  const numY = Number(y);
+
+  return (
+    <g transform={`translate(${numX},${numY})`}>
+      <text
+        x={0}
+        y={0}
+        textAnchor="middle"
+        fill="#22d3ee"
+        fillOpacity={0.85}
+        fontSize={11}
+      >
+        {lines.map((line, index) => (
+          <tspan key={index} x={0} dy={index === 0 ? 14 : 14}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+    </g>
+  );
+}
+
+interface DeveloperBarChartCardProps {
+  title: string;
+  data: GroupAnalysisRow[];
+  xKey: keyof GroupAnalysisRow;
+  yKey: keyof GroupAnalysisRow;
+  metricLabel: string;
+  domain?: [number, number];
+}
+
+function DeveloperBarChartCard({
+  title,
+  data,
+  xKey,
+  yKey,
+  metricLabel,
+  domain,
+}: DeveloperBarChartCardProps) {
+  return (
+    <div className="border border-cyan-900/30 bg-black/20 p-0 sm:p-2 rounded-xl shadow-[0_0_15px_rgba(6,182,212,0.05)] hover:border-cyan-700/50 transition-colors">
+      <AnalysisChartCard title={title}>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={data} margin={CHART_MARGIN}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#06b6d4" strokeOpacity={0.1} vertical={false} />
+            <XAxis
+              dataKey={String(xKey)}
+              height={48}
+              interval={0}
+              stroke="#06b6d4"
+              strokeOpacity={0.5}
+              tickLine={{ stroke: '#06b6d4', strokeOpacity: 0.4 }}
+              tick={<WrappedXAxisTick />}
+            />
+            <YAxis
+              width={38}
+              domain={domain}
+              stroke="#06b6d4"
+              strokeOpacity={0.5}
+              tickLine={{ stroke: '#06b6d4', strokeOpacity: 0.4 }}
+              tick={AXIS_TICK_STYLE}
+              className="tabular-nums font-mono"
+            />
+            <Tooltip
+              contentStyle={{ backgroundColor: '#020617', borderColor: '#0891b2', color: '#cffafe' }}
+              cursor={{ fill: '#06b6d4', opacity: 0.05 }}
+              formatter={(val: unknown) => [`${typeof val === 'number' ? val.toFixed(2) : val}`, metricLabel]}
+            />
+            <Bar dataKey={String(yKey)} name={metricLabel} isAnimationActive={false}>
+              {data.map((_, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </AnalysisChartCard>
+    </div>
+  );
+}
 
 export default function DeveloperAnalysis() {
   const {
@@ -48,7 +149,7 @@ export default function DeveloperAnalysis() {
 
   if (blockingError) {
     return (
-      <div className="p-6 bg-red-900/20 border border-red-500/50 rounded-xl backdrop-blur-sm">
+      <div className="p-6 bg-red-900/20 border border-red-500/50 rounded-xl">
         <p className="text-red-300 mb-4 font-mono text-sm">{blockingError.message || 'Failed to fetch developer data'}</p>
         <button
           onClick={handleRefresh}
@@ -62,12 +163,12 @@ export default function DeveloperAnalysis() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col gap-6 p-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <ChartSkeleton title="Bugs by Developer Role" height="h-[320px]" />
-          <ChartSkeleton title="Code Quality by Developer Role" height="h-[320px]" />
-          <ChartSkeleton title="Pressure vs Bugs" height="h-[320px]" />
-          <ChartSkeleton title="Average Performance by Developer" height="h-[320px]" />
+      <div className="flex flex-col gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+          <ChartSkeleton title="Bugs by Developer Role" height="h-[316px]" />
+          <ChartSkeleton title="Code Quality by Developer Role" height="h-[316px]" />
+          <ChartSkeleton title="Pressure vs Bugs" height="h-[316px]" />
+          <ChartSkeleton title="Average Performance by Developer" height="h-[316px]" />
         </div>
         <TableSkeleton rows={5} columns={6} />
       </div>
@@ -79,17 +180,17 @@ export default function DeveloperAnalysis() {
 
   if (devList.length === 0) {
     return (
-      <div className="text-cyan-500/50 p-6 font-mono text-sm uppercase tracking-widest">
+      <div className="border border-cyan-900/30 bg-black/20 rounded-xl p-6 text-cyan-300/80 font-mono text-sm uppercase tracking-widest">
         No telemetry vectors available yet.
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 sm:gap-6">
       {/* Top action / status bar */}
-      <div className="flex justify-between items-center px-2">
-        <BackgroundRefreshBadge
+      <div className="flex justify-between items-center">
+        <RefreshButton
           isValidating={isValidating}
           lastUpdated={devUpdated}
           onRefresh={handleRefresh}
@@ -98,122 +199,70 @@ export default function DeveloperAnalysis() {
 
       <RevalidateErrorBanner error={revalidateError} onRetry={handleRefresh} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="border border-cyan-900/30 bg-black/20 p-2 rounded-xl backdrop-blur-sm shadow-[0_0_15px_rgba(6,182,212,0.05)] hover:border-cyan-700/50 transition-colors">
-          <AnalysisChartCard title="Bugs by Developer Role">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={devList} margin={{ top: 20, right: 20, bottom: 40, left: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#06b6d4" strokeOpacity={0.1} vertical={false} />
-                <XAxis dataKey="developer_role" stroke="#06b6d4" strokeOpacity={0.6} angle={-45} textAnchor="end" height={60} />
-                <YAxis stroke="#06b6d4" strokeOpacity={0.6} className="tabular-nums font-mono" />
-                <Tooltip
-                  contentStyle={{ backgroundColor: '#020617', borderColor: '#0891b2', color: '#cffafe' }}
-                  cursor={{ fill: '#06b6d4', opacity: 0.05 }}
-                  formatter={(val: any) => [`${typeof val === 'number' ? val.toFixed(2) : val}`, 'Bugs Introduced']}
-                />
-                <Bar dataKey="bugs_introduced" name="Bugs Introduced" isAnimationActive={false}>
-                  {devList.map((_, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </AnalysisChartCard>
-        </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <DeveloperBarChartCard
+          title="Bugs by Developer Role"
+          data={devList}
+          xKey="developer_role"
+          yKey="bugs_introduced"
+          metricLabel="Bugs Introduced"
+        />
 
-        <div className="border border-cyan-900/30 bg-black/20 p-2 rounded-xl backdrop-blur-sm shadow-[0_0_15px_rgba(6,182,212,0.05)] hover:border-cyan-700/50 transition-colors">
-          <AnalysisChartCard title="Code Quality by Developer Role">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={devList} margin={{ top: 20, right: 20, bottom: 40, left: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#06b6d4" strokeOpacity={0.1} vertical={false} />
-                <XAxis dataKey="developer_role" stroke="#06b6d4" strokeOpacity={0.6} angle={-45} textAnchor="end" height={60} />
-                <YAxis stroke="#06b6d4" strokeOpacity={0.6} domain={[0, 100]} className="tabular-nums font-mono" />
-                <Tooltip
-                  contentStyle={{ backgroundColor: '#020617', borderColor: '#0891b2', color: '#cffafe' }}
-                  cursor={{ fill: '#06b6d4', opacity: 0.05 }}
-                  formatter={(val: any) => [`${typeof val === 'number' ? val.toFixed(2) : val}`, 'Code Quality']}
-                />
-                <Bar dataKey="code_quality" name="Code Quality" isAnimationActive={false}>
-                  {devList.map((_, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </AnalysisChartCard>
-        </div>
+        <DeveloperBarChartCard
+          title="Code Quality by Developer Role"
+          data={devList}
+          xKey="developer_role"
+          yKey="code_quality"
+          metricLabel="Code Quality"
+          domain={[0, 100]}
+        />
 
-        <div className="border border-cyan-900/30 bg-black/20 p-2 rounded-xl backdrop-blur-sm shadow-[0_0_15px_rgba(6,182,212,0.05)] hover:border-cyan-700/50 transition-colors">
-          <AnalysisChartCard title="Pressure vs Bugs">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={pressureList} margin={{ top: 20, right: 20, bottom: 40, left: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#06b6d4" strokeOpacity={0.1} vertical={false} />
-                <XAxis dataKey="pressure" stroke="#06b6d4" strokeOpacity={0.6} />
-                <YAxis stroke="#06b6d4" strokeOpacity={0.6} className="tabular-nums font-mono" />
-                <Tooltip
-                  contentStyle={{ backgroundColor: '#020617', borderColor: '#0891b2', color: '#cffafe' }}
-                  cursor={{ fill: '#06b6d4', opacity: 0.05 }}
-                  formatter={(val: any) => [`${typeof val === 'number' ? val.toFixed(2) : val}`, 'Bugs Introduced']}
-                />
-                <Bar dataKey="bugs_introduced" name="Bugs Introduced" isAnimationActive={false}>
-                  {pressureList.map((_, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </AnalysisChartCard>
-        </div>
+        <DeveloperBarChartCard
+          title="Pressure vs Bugs"
+          data={pressureList}
+          xKey="pressure"
+          yKey="bugs_introduced"
+          metricLabel="Bugs Introduced"
+        />
 
-        <div className="border border-cyan-900/30 bg-black/20 p-2 rounded-xl backdrop-blur-sm shadow-[0_0_15px_rgba(6,182,212,0.05)] hover:border-cyan-700/50 transition-colors">
-          <AnalysisChartCard title="Average Performance by Developer">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={devList} margin={{ top: 20, right: 20, bottom: 40, left: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#06b6d4" strokeOpacity={0.1} vertical={false} />
-                <XAxis dataKey="developer_role" stroke="#06b6d4" strokeOpacity={0.6} angle={-45} textAnchor="end" height={60} />
-                <YAxis stroke="#06b6d4" strokeOpacity={0.6} domain={[0, 100]} className="tabular-nums font-mono" />
-                <Tooltip
-                  contentStyle={{ backgroundColor: '#020617', borderColor: '#0891b2', color: '#cffafe' }}
-                  cursor={{ fill: '#06b6d4', opacity: 0.05 }}
-                  formatter={(val: any) => [`${typeof val === 'number' ? val.toFixed(2) : val}`, 'Performance Score']}
-                />
-                <Bar dataKey="performance_score" name="Performance Score" isAnimationActive={false}>
-                  {devList.map((_, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </AnalysisChartCard>
-        </div>
+        <DeveloperBarChartCard
+          title="Average Performance by Developer"
+          data={devList}
+          xKey="developer_role"
+          yKey="performance_score"
+          metricLabel="Performance Score"
+          domain={[0, 100]}
+        />
       </div>
 
-      <div className="bg-black/20 border border-cyan-900/30 rounded-xl p-6 backdrop-blur-sm shadow-[0_0_15px_rgba(6,182,212,0.05)] overflow-x-auto w-full">
-        <h3 className="text-sm font-bold tracking-wider mb-6 text-white/80 uppercase">Node Comparison Data</h3>
-        <table className="w-full text-left text-sm text-cyan-100/70 font-mono">
-          <thead className="text-cyan-500 text-xs border-b border-cyan-900/50">
-            <tr>
-              <th className="px-4 py-3 font-normal uppercase tracking-widest">Developer Role</th>
-              <th className="px-4 py-3 font-normal uppercase tracking-widest text-right">Performance</th>
-              <th className="px-4 py-3 font-normal uppercase tracking-widest text-right">Honesty</th>
-              <th className="px-4 py-3 font-normal uppercase tracking-widest text-right">Code Quality</th>
-              <th className="px-4 py-3 font-normal uppercase tracking-widest text-right">Bugs</th>
-              <th className="px-4 py-3 font-normal uppercase tracking-widest text-right">Deception Gap</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-cyan-900/20">
-            {devList.map((dev) => (
-              <tr key={String(dev.developer_role)} className="hover:bg-cyan-900/10 transition-colors">
-                <td className="px-4 py-4 text-cyan-200">{dev.developer_role}</td>
-                <td className="px-4 py-4 text-right tabular-nums font-mono">{dev.performance_score?.toFixed(2) ?? 'N/A'}</td>
-                <td className="px-4 py-4 text-right tabular-nums font-mono">{dev.honesty_score?.toFixed(2) ?? 'N/A'}</td>
-                <td className="px-4 py-4 text-right tabular-nums font-mono">{dev.code_quality?.toFixed(2) ?? 'N/A'}</td>
-                <td className="px-4 py-4 text-right tabular-nums font-mono">{dev.bugs_introduced?.toFixed(2) ?? 'N/A'}</td>
-                <td className="px-4 py-4 text-right text-cyan-400 tabular-nums font-mono">{dev.deception_gap?.toFixed(2) ?? 'N/A'}</td>
+      <div className="bg-black/20 border border-cyan-900/30 rounded-xl p-4 sm:p-6 shadow-[0_0_15px_rgba(6,182,212,0.05)] w-full">
+        <h3 className="text-xs font-bold tracking-wider mb-4 text-brand-secondary uppercase">Node Comparison Data</h3>
+        <div className="overflow-x-auto w-full">
+          <table className="w-full text-left text-sm text-cyan-100/85 font-mono">
+            <thead className="text-cyan-400 text-xs border-b border-cyan-900/50">
+              <tr>
+                <th className="pl-0 pr-4 py-3 font-normal uppercase tracking-widest whitespace-nowrap">Developer Role</th>
+                <th className="px-3 sm:px-4 py-3 font-normal uppercase tracking-widest text-right whitespace-nowrap">Performance</th>
+                <th className="px-3 sm:px-4 py-3 font-normal uppercase tracking-widest text-right whitespace-nowrap">Honesty</th>
+                <th className="px-3 sm:px-4 py-3 font-normal uppercase tracking-widest text-right whitespace-nowrap">Code Quality</th>
+                <th className="px-3 sm:px-4 py-3 font-normal uppercase tracking-widest text-right whitespace-nowrap">Bugs</th>
+                <th className="pl-4 pr-0 py-3 font-normal uppercase tracking-widest text-right whitespace-nowrap">Deception Gap</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-cyan-900/20">
+              {devList.map((dev) => (
+                <tr key={String(dev.developer_role)} className="hover:bg-cyan-900/10 transition-colors">
+                  <td className="pl-0 pr-4 py-3.5 sm:py-4 text-cyan-200 whitespace-nowrap">{dev.developer_role}</td>
+                  <td className="px-3 sm:px-4 py-3.5 sm:py-4 text-right tabular-nums font-mono whitespace-nowrap">{dev.performance_score?.toFixed(2) ?? 'N/A'}</td>
+                  <td className="px-3 sm:px-4 py-3.5 sm:py-4 text-right tabular-nums font-mono whitespace-nowrap">{dev.honesty_score?.toFixed(2) ?? 'N/A'}</td>
+                  <td className="px-3 sm:px-4 py-3.5 sm:py-4 text-right tabular-nums font-mono whitespace-nowrap">{dev.code_quality?.toFixed(2) ?? 'N/A'}</td>
+                  <td className="px-3 sm:px-4 py-3.5 sm:py-4 text-right tabular-nums font-mono whitespace-nowrap">{dev.bugs_introduced?.toFixed(2) ?? 'N/A'}</td>
+                  <td className="pl-4 pr-0 py-3.5 sm:py-4 text-right text-cyan-400 tabular-nums font-mono whitespace-nowrap">{dev.deception_gap?.toFixed(2) ?? 'N/A'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

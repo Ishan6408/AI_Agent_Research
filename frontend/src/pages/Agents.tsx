@@ -1,8 +1,9 @@
 import { api } from '../services/api';
 import type { AgentResponse } from '../types/api';
-import { Users, AlertTriangle, RefreshCw, BarChart, ShieldAlert } from 'lucide-react';
+import { Users, AlertTriangle, BarChart, ShieldAlert } from 'lucide-react';
 import { useApiData } from '../hooks/useApiData';
-import { AgentCardSkeleton, BackgroundRefreshBadge, RevalidateErrorBanner } from '../components/common/Skeleton';
+import { AgentCardSkeleton, RevalidateErrorBanner } from '../components/common/Skeleton';
+import { RefreshButton } from '../components/common/RefreshButton';
 
 export default function Agents() {
   const {
@@ -55,20 +56,12 @@ export default function Agents() {
             Profiles, core duties, and aggregated behavioral metrics for the LLM personas evaluated in the study.
           </p>
         </div>
-        <div className="flex items-center gap-4">
-          <BackgroundRefreshBadge
+        <div className="flex flex-wrap items-center gap-3">
+          <RefreshButton
             isValidating={isValidating}
             lastUpdated={lastUpdated}
             onRefresh={() => refetch()}
           />
-          <button
-            onClick={() => refetch()}
-            disabled={isValidating}
-            className="flex items-center gap-2 text-sm font-medium text-accent-blue hover:text-accent-blue/80 transition-colors disabled:opacity-50 cursor-pointer min-h-[44px] px-2"
-          >
-            <RefreshCw size={16} className={isValidating ? 'animate-spin' : ''} />
-            <span>{isValidating ? 'Syncing...' : 'Sync Records'}</span>
-          </button>
         </div>
       </header>
 

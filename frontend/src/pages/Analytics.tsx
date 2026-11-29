@@ -11,12 +11,12 @@ export default function Analytics() {
             Investigating performance and truthfulness metrics across software engineering personas.
           </p>
         </div>
-        <div className="mt-4 sm:mt-0 px-3 py-1 bg-surface-alt border border-border rounded-sm text-text-muted text-xs font-medium flex items-center gap-2">
+        <div className="mt-4 sm:mt-0 px-3 py-1 bg-surface-alt border border-border rounded-sm text-text-muted text-xs font-medium flex items-center gap-2 shrink-0 whitespace-nowrap">
           <BarChart size={14} /> Analytics Node
         </div>
       </header>
 
-      <div className="bg-surface border border-border rounded-xl shadow-sm overflow-hidden">
+      <div className="bg-surface border border-border rounded-xl shadow-sm overflow-hidden p-4 sm:p-6">
         <DeveloperAnalysis />
       </div>
     </div>

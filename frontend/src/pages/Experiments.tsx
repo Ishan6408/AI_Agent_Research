@@ -6,7 +6,8 @@ import type { Experiment } from '../types/api';
 import { Play, Settings, Beaker, CheckCircle, AlertTriangle, RefreshCw, FileText, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Search } from 'lucide-react';
 import { useApiData } from '../hooks/useApiData';
 import { apiCache } from '../services/cache';
-import { TableSkeleton, BackgroundRefreshBadge, RevalidateErrorBanner } from '../components/common/Skeleton';
+import { TableSkeleton, RevalidateErrorBanner } from '../components/common/Skeleton';
+import { RefreshButton } from '../components/common/RefreshButton';
 
 export default function Experiments() {
   const {
@@ -314,14 +315,8 @@ export default function Experiments() {
               </div>
 
               {/* Controls: Search, Pressure, Page Size, Refresh */}
-              <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-                <BackgroundRefreshBadge
-                  isValidating={isValidating}
-                  lastUpdated={lastUpdated}
-                  onRefresh={() => refetch()}
-                />
-
-                <div className="relative flex-1 md:flex-initial">
+              <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                <div className="relative flex-1 min-w-[160px] md:flex-initial">
                   <Search size={14} className="absolute left-2.5 top-3 text-text-muted" />
                   <input
                     type="text"
@@ -364,15 +359,11 @@ export default function Experiments() {
                   <option value={250}>250 / page</option>
                 </select>
 
-                <button
-                  onClick={() => refetch()}
-                  disabled={isValidating}
-                  className="text-xs font-medium text-text-muted hover:text-brand-primary disabled:opacity-50 transition-colors flex items-center gap-1.5 px-3 py-1.5 bg-surface border border-border rounded-md cursor-pointer min-h-[38px]"
-                  title="Reload experimental logs"
-                >
-                  <RefreshCw size={14} className={isValidating ? 'animate-spin' : ''} />
-                  Refresh
-                </button>
+                <RefreshButton
+                  isValidating={isValidating}
+                  lastUpdated={lastUpdated}
+                  onRefresh={() => refetch()}
+                />
               </div>
             </div>
 

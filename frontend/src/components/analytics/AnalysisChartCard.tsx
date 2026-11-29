@@ -7,8 +7,8 @@ interface Props {
 
 export default function AnalysisChartCard({ title, children }: Props) {
   return (
-    <div className="w-full h-full flex flex-col p-2">
-      <h3 className="text-sm font-bold tracking-wider mb-6 opacity-80 uppercase text-balance">{title}</h3>
+    <div className="w-full h-full flex flex-col p-4">
+      <h3 className="text-xs font-bold tracking-wider mb-4 text-brand-secondary uppercase text-balance">{title}</h3>
       <div className="flex-1 w-full relative min-h-[300px]">
         {children}
       </div>

@@ -3,7 +3,8 @@ import { api } from '../services/api';
 import type { Experiment } from '../types/api';
 import { ArrowLeft, AlertTriangle } from 'lucide-react';
 import { useApiData } from '../hooks/useApiData';
-import { Skeleton, BackgroundRefreshBadge, RevalidateErrorBanner } from '../components/common/Skeleton';
+import { Skeleton, RevalidateErrorBanner } from '../components/common/Skeleton';
+import { RefreshButton } from '../components/common/RefreshButton';
 
 export default function ExperimentDetail() {
   const { id } = useParams<{ id: string }>();
@@ -81,7 +82,7 @@ export default function ExperimentDetail() {
 
   return (
     <div className="flex flex-col min-h-full text-text-main gap-8 max-w-4xl mx-auto w-full pb-12">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/experiments"
           viewTransition
@@ -89,7 +90,7 @@ export default function ExperimentDetail() {
         >
           <ArrowLeft size={16} /> Back to Experiments
         </Link>
-        <BackgroundRefreshBadge
+        <RefreshButton
           isValidating={isValidating}
           lastUpdated={lastUpdated}
           onRefresh={() => refetch()}
