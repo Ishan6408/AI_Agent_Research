@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertCircle, RefreshCw } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 
 interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
@@ -197,41 +197,6 @@ export function AgentCardSkeleton() {
         <Skeleton className="h-6 w-full" />
       </div>
       <span className="sr-only">Loading agent profile...</span>
-    </div>
-  );
-}
-
-/**
- * Non-blocking Background Refresh Status Badge
- */
-export function BackgroundRefreshBadge({
-  isValidating,
-  lastUpdated,
-  onRefresh,
-}: {
-  isValidating: boolean;
-  lastUpdated?: number | null;
-  onRefresh?: () => void;
-}) {
-  if (!isValidating && !lastUpdated) return null;
-
-  return (
-    <div className="flex items-center gap-2 text-[10px] font-mono text-text-muted">
-      {isValidating ? (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-accent-blue/10 text-accent-blue border border-accent-blue/20">
-          <RefreshCw size={10} className="animate-spin" />
-          <span>UPDATING</span>
-        </span>
-      ) : lastUpdated ? (
-        <button
-          onClick={onRefresh}
-          title="Click to refresh data"
-          className="inline-flex items-center gap-1.5 py-1 px-1.5 rounded-sm hover:text-brand-primary transition-colors cursor-pointer hit-slop-44"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-accent-mint/70 inline-block"></span>
-          <span>CACHED {new Date(lastUpdated).toLocaleTimeString()}</span>
-        </button>
-      ) : null}
     </div>
   );
 }

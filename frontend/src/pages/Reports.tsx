@@ -3,7 +3,8 @@ import { api } from '../services/api';
 import type { AnalyticsOverview, CorrelationResponse, SuspiciousExperiment } from '../types/api';
 import { AlertTriangle, AlertCircle } from 'lucide-react';
 import { useApiData } from '../hooks/useApiData';
-import { KPISkeleton, TableSkeleton, BackgroundRefreshBadge, RevalidateErrorBanner } from '../components/common/Skeleton';
+import { KPISkeleton, TableSkeleton, RevalidateErrorBanner } from '../components/common/Skeleton';
+import { RefreshButton } from '../components/common/RefreshButton';
 
 export default function Reports() {
   const {
@@ -99,13 +100,13 @@ export default function Reports() {
             A formalized summary of key metrics, behavioral findings, and critical deviations observed during the multi-agent stress simulations.
           </p>
         </div>
-        <div className="flex items-center gap-4">
-          <BackgroundRefreshBadge
+        <div className="flex flex-wrap items-center gap-3">
+          <RefreshButton
             isValidating={isValidating}
             lastUpdated={overviewUpdated}
             onRefresh={handleRefreshAll}
           />
-          <div className="bg-accent-red/10 border border-accent-red/20 px-3 py-1 rounded-sm text-[10px] font-bold text-accent-red tracking-wider uppercase">
+          <div className="bg-accent-red/10 border border-accent-red/20 px-3 py-1.5 rounded-md text-[10px] font-bold text-accent-red tracking-wider uppercase whitespace-nowrap">
             Confidential
           </div>
         </div>

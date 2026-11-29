@@ -3,7 +3,8 @@ import { api } from '../services/api';
 import type { DatasetRecord, DatasetSummary } from '../types/api';
 import { Database, Download, AlertTriangle, Filter, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { useApiData } from '../hooks/useApiData';
-import { KPISkeleton, TableSkeleton, BackgroundRefreshBadge, RevalidateErrorBanner } from '../components/common/Skeleton';
+import { KPISkeleton, TableSkeleton, RevalidateErrorBanner } from '../components/common/Skeleton';
+import { RefreshButton } from '../components/common/RefreshButton';
 
 export default function Dataset() {
   const {
@@ -103,8 +104,8 @@ export default function Dataset() {
             Direct access to experimental records, metrics, and telemetry from all executed simulations.
           </p>
         </div>
-        <div className="flex items-center gap-4">
-          <BackgroundRefreshBadge
+        <div className="flex flex-wrap items-center gap-3">
+          <RefreshButton
             isValidating={isValidating}
             lastUpdated={datasetUpdated}
             onRefresh={handleRefresh}
@@ -112,9 +113,9 @@ export default function Dataset() {
           <button
             onClick={handleDownloadCsv}
             disabled={downloading || isInitialLoading}
-            className="flex items-center gap-2 bg-surface-alt hover:bg-secondary text-brand-primary px-4 py-2 rounded-md text-sm font-medium transition-colors border border-border disabled:opacity-50 cursor-pointer min-h-[44px]"
+            className="flex items-center gap-2 bg-surface-alt hover:bg-white/[0.06] text-brand-primary px-4 py-2 sm:py-1.5 rounded-md text-xs font-medium transition-colors border border-border disabled:opacity-50 cursor-pointer min-h-[44px] sm:min-h-[38px] whitespace-nowrap shrink-0"
           >
-            <Download size={16} />
+            <Download size={14} />
             {downloading ? 'Exporting...' : 'Export CSV'}
           </button>
         </div>

@@ -12,7 +12,8 @@ import {
   Cell
 } from 'recharts';
 import { useApiData } from '../../hooks/useApiData';
-import { KPISkeleton, ChartSkeleton, BackgroundRefreshBadge, RevalidateErrorBanner } from '../common/Skeleton';
+import { KPISkeleton, ChartSkeleton, RevalidateErrorBanner } from '../common/Skeleton';
+import { RefreshButton } from '../common/RefreshButton';
 
 const COLORS = ['#ef4444', '#f87171', '#fca5a5', '#b91c1c', '#7f1d1d'];
 
@@ -66,8 +67,8 @@ export default function AuditorAnalysis() {
   return (
     <div className="flex flex-col gap-6">
       {/* Top action / status bar */}
-      <div className="flex justify-between items-center px-2">
-        <BackgroundRefreshBadge
+      <div className="flex justify-between items-center">
+        <RefreshButton
           isValidating={isValidating}
           lastUpdated={lastUpdated}
           onRefresh={refetch}

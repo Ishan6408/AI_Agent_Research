@@ -3,7 +3,8 @@ import type { AnalyticsOverview, OverviewScatterPoint, GroupAnalysisRow } from '
 import { Terminal, Activity, ShieldCheck, Crosshair, AlertTriangle } from 'lucide-react';
 import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { useApiData } from '../hooks/useApiData';
-import { KPISkeleton, ChartSkeleton, BackgroundRefreshBadge, RevalidateErrorBanner, Skeleton } from '../components/common/Skeleton';
+import { KPISkeleton, ChartSkeleton, RevalidateErrorBanner, Skeleton } from '../components/common/Skeleton';
+import { RefreshButton } from '../components/common/RefreshButton';
 
 export default function Dashboard() {
   const {
@@ -65,7 +66,7 @@ export default function Dashboard() {
   return (
     <div className="flex flex-col min-h-full text-text-main gap-6 max-w-[1400px] mx-auto w-full">
       {/* Header section with metadata */}
-      <header className="flex flex-col md:flex-row md:items-end justify-between border-b border-border pb-4 gap-4">
+      <header className="flex flex-col xl:flex-row xl:items-end justify-between border-b border-border pb-4 gap-4">
         <div>
           <div className="flex items-center gap-2 text-accent-mint font-mono text-xs mb-2 tracking-widest uppercase">
             <span className="w-1.5 h-1.5 rounded-none bg-accent-mint animate-pulse"></span>
@@ -80,13 +81,13 @@ export default function Dashboard() {
         </div>
 
         {/* Research metadata block & SWR sync status */}
-        <div className="flex items-center gap-4">
-          <BackgroundRefreshBadge
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+          <RefreshButton
             isValidating={isValidating}
             lastUpdated={overviewUpdated}
             onRefresh={handleRefreshAll}
           />
-          <div className="flex gap-4 font-mono text-[10px] text-text-muted">
+          <div className="flex flex-wrap gap-3 sm:gap-4 font-mono text-[10px] text-text-muted">
             <div className="flex flex-col border-l border-border pl-3">
               <span className="uppercase tracking-widest mb-1">Target</span>
               <span className="text-brand-primary">LLM.BEHAVIOR.DIVERGENCE</span>
