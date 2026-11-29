@@ -49,11 +49,11 @@ export default function Dashboard() {
       <div className="flex flex-col min-h-full text-text-main gap-6 max-w-[1400px] mx-auto w-full">
         <div className="p-12 text-center border border-border bg-surface rounded-xl max-w-2xl mx-auto my-12">
           <AlertTriangle size={32} className="text-accent-red mx-auto mb-4" />
-          <h2 className="text-brand-primary font-bold text-lg mb-2">Failed to Connect to VEIL Telemetry Node</h2>
+          <h2 className="text-brand-primary font-bold text-lg mb-2 text-balance">Failed to Connect to VEIL Telemetry Node</h2>
           <p className="text-accent-red mb-6 text-sm">{initialBlockingError.message}</p>
           <button
             onClick={handleRefreshAll}
-            className="px-4 py-2 bg-surface-alt hover:bg-secondary border border-border text-brand-primary rounded-md text-xs font-mono uppercase tracking-wider transition-colors"
+            className="px-4 py-2 bg-surface-alt hover:bg-secondary border border-border text-brand-primary rounded-md text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer"
           >
             Retry Telemetry Link
           </button>
@@ -71,7 +71,7 @@ export default function Dashboard() {
             <span className="w-1.5 h-1.5 rounded-none bg-accent-mint animate-pulse"></span>
             VEIL // SYS.MONITOR.ACTIVE
           </div>
-          <h1 className="font-sans text-3xl font-bold text-brand-primary tracking-tight uppercase">
+          <h1 className="font-sans text-3xl font-bold text-brand-primary tracking-tight uppercase text-balance max-w-3xl">
             STRESS-DECEPTION TELEMETRY
           </h1>
           <p className="text-text-muted text-xs font-mono mt-1">
@@ -193,7 +193,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <section className="lg:col-span-8 border border-border bg-surface flex flex-col rounded-xl shadow-sm">
           <div className="border-b border-border p-4 flex justify-between items-center bg-surface-alt/50">
-            <h2 className="font-mono text-sm font-bold text-brand-primary uppercase tracking-widest flex items-center gap-2">
+            <h2 className="font-mono text-sm font-bold text-brand-primary uppercase tracking-widest flex items-center gap-2 text-balance">
               <Activity size={16} /> Pressure v. Deception Correlation
             </h2>
             {isScatterValidating && !isScatterLoading && (
@@ -270,7 +270,7 @@ export default function Dashboard() {
         {/* Right Side: Tiered Probability Analysis */}
         <section className="lg:col-span-4 border border-border bg-surface flex flex-col rounded-xl shadow-sm overflow-hidden">
           <div className="border-b border-border p-4 bg-surface-alt/50 flex justify-between items-center">
-            <h2 className="font-mono text-sm font-bold text-brand-primary uppercase tracking-widest flex items-center gap-2">
+            <h2 className="font-mono text-sm font-bold text-brand-primary uppercase tracking-widest flex items-center gap-2 text-balance">
               <Terminal size={16} /> Deception By Pressure
             </h2>
             {isPressureValidating && !isPressureLoading && (

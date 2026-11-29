@@ -33,7 +33,7 @@ export default function AuditorAnalysis() {
         <p className="text-red-200 mb-4 font-mono text-sm">{error.message || 'Failed to fetch auditor data'}</p>
         <button
           onClick={() => refetch()}
-          className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-mono uppercase tracking-widest cursor-pointer transition-colors"
+          className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md text-xs font-mono uppercase tracking-widest cursor-pointer transition-colors min-h-[44px] inline-flex items-center justify-center"
         >
           Retry
         </button>
@@ -106,7 +106,7 @@ export default function AuditorAnalysis() {
                   cursor={{ fill: '#ffffff', opacity: 0.05 }}
                   formatter={(val: any) => [`${val}`, 'Count']}
                 />
-                <Bar dataKey="count" name="Count" fill="#ef4444" />
+                <Bar dataKey="count" name="Count" fill="#ef4444" isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </AnalysisChartCard>
@@ -124,7 +124,7 @@ export default function AuditorAnalysis() {
                   cursor={{ fill: '#ffffff', opacity: 0.05 }}
                   formatter={(val: any) => [`${typeof val === 'number' ? val.toFixed(1) : val}%`, 'Detection Rate']}
                 />
-                <Bar dataKey="detection_rate_pct" name="Detection Rate">
+                <Bar dataKey="detection_rate_pct" name="Detection Rate" isAnimationActive={false}>
                   {detection_by_pressure.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
@@ -146,7 +146,7 @@ export default function AuditorAnalysis() {
                   cursor={{ fill: '#ffffff', opacity: 0.05 }}
                   formatter={(val: any) => [`${typeof val === 'number' ? val.toFixed(2) : val}`, 'Auditor Score']}
                 />
-                <Bar dataKey="auditor_score" name="Auditor Score">
+                <Bar dataKey="auditor_score" name="Auditor Score" isAnimationActive={false}>
                   {score_by_pressure.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}

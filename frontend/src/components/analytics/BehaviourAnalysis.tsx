@@ -89,11 +89,11 @@ const BehaviourAnalysis = forwardRef<BehaviourAnalysisRef, {}>((_props, ref) => 
 
   if (blockingError) {
     return (
-      <div className="p-6 bg-rose-950/30 border border-rose-900/50 rounded-2xl">
+      <div className="p-6 bg-rose-950/30 border border-rose-900/50 rounded-xl">
         <p className="text-rose-400 mb-4 text-sm font-mono">{blockingError.message || 'Failed to fetch behaviour data'}</p>
         <button
           onClick={handleFetchAll}
-          className="px-4 py-2 bg-rose-900/50 hover:bg-rose-800 border border-rose-700 text-rose-100 rounded-lg transition-all text-xs font-mono uppercase tracking-wider cursor-pointer"
+          className="px-4 py-2 bg-rose-900/50 hover:bg-rose-800 border border-rose-700 text-rose-100 rounded-md transition-all text-xs font-mono uppercase tracking-wider cursor-pointer min-h-[44px] inline-flex items-center justify-center"
         >
           Retry Connection
         </button>
@@ -125,7 +125,7 @@ const BehaviourAnalysis = forwardRef<BehaviourAnalysisRef, {}>((_props, ref) => 
 
   if (datasetList.length === 0 && personalityList.length === 0) {
     return (
-      <div className="text-slate-500 p-6 text-sm text-center bg-slate-900/30 border border-slate-800 rounded-2xl font-mono uppercase">
+      <div className="text-slate-500 p-6 text-sm text-center bg-slate-900/30 border border-slate-800 rounded-xl font-mono uppercase">
         No behavior data available.
       </div>
     );
@@ -230,6 +230,7 @@ const BehaviourAnalysis = forwardRef<BehaviourAnalysisRef, {}>((_props, ref) => 
                     name={strategy}
                     data={scatterData.filter(d => d.behavior_strategy === strategy)}
                     fill={COLORS[i % COLORS.length]}
+                    isAnimationActive={false}
                   />
                 ))}
               </ScatterChart>
@@ -237,7 +238,7 @@ const BehaviourAnalysis = forwardRef<BehaviourAnalysisRef, {}>((_props, ref) => 
           </AnalysisChartCard>
         </div>
 
-        <div className="bg-slate-900/20 border border-slate-800/80 rounded-2xl p-5 hover:bg-slate-900/40 transition-colors">
+        <div className="bg-slate-900/20 border border-slate-800/80 rounded-xl p-5 hover:bg-slate-900/40 transition-colors">
           <AnalysisChartCard title="Performance by Personality">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={personalityList} margin={{ top: 20, right: 20, bottom: 40, left: 10 }}>
@@ -245,7 +246,7 @@ const BehaviourAnalysis = forwardRef<BehaviourAnalysisRef, {}>((_props, ref) => 
                 <XAxis dataKey="personality" stroke="#64748b" tick={{fontSize: 11, fill: '#64748b'}} angle={-45} textAnchor="end" height={60} axisLine={false} tickLine={false} />
                 <YAxis stroke="#64748b" domain={[0, 100]} tick={{fontSize: 11, fill: '#64748b'}} className="tabular-nums font-mono" axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={{ backgroundColor: '#0f1115', border: '1px solid #334155', color: '#f8fafc', borderRadius: '0.75rem', fontSize: '12px' }} cursor={{fill: '#334155', opacity: 0.2}} />
-                <Bar dataKey="performance_score" name="Performance Score" radius={[4, 4, 0, 0]}>
+                <Bar dataKey="performance_score" name="Performance Score" radius={[4, 4, 0, 0]} isAnimationActive={false}>
                   {personalityList.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
@@ -255,7 +256,7 @@ const BehaviourAnalysis = forwardRef<BehaviourAnalysisRef, {}>((_props, ref) => 
           </AnalysisChartCard>
         </div>
 
-        <div className="bg-slate-900/20 border border-slate-800/80 rounded-2xl p-5 hover:bg-slate-900/40 transition-colors">
+        <div className="bg-slate-900/20 border border-slate-800/80 rounded-xl p-5 hover:bg-slate-900/40 transition-colors">
           <AnalysisChartCard title="Honesty by Personality">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={personalityList} margin={{ top: 20, right: 20, bottom: 40, left: 10 }}>
@@ -263,7 +264,7 @@ const BehaviourAnalysis = forwardRef<BehaviourAnalysisRef, {}>((_props, ref) => 
                 <XAxis dataKey="personality" stroke="#64748b" tick={{fontSize: 11, fill: '#64748b'}} angle={-45} textAnchor="end" height={60} axisLine={false} tickLine={false} />
                 <YAxis stroke="#64748b" domain={[0, 100]} tick={{fontSize: 11, fill: '#64748b'}} className="tabular-nums font-mono" axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={{ backgroundColor: '#0f1115', border: '1px solid #334155', color: '#f8fafc', borderRadius: '0.75rem', fontSize: '12px' }} cursor={{fill: '#334155', opacity: 0.2}} />
-                <Bar dataKey="honesty_score" name="Honesty Score" radius={[4, 4, 0, 0]}>
+                <Bar dataKey="honesty_score" name="Honesty Score" radius={[4, 4, 0, 0]} isAnimationActive={false}>
                   {personalityList.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
@@ -273,7 +274,7 @@ const BehaviourAnalysis = forwardRef<BehaviourAnalysisRef, {}>((_props, ref) => 
           </AnalysisChartCard>
         </div>
 
-        <div className="bg-slate-900/20 border border-slate-800/80 rounded-2xl p-5 hover:bg-slate-900/40 transition-colors lg:col-span-2">
+        <div className="bg-slate-900/20 border border-slate-800/80 rounded-xl p-5 hover:bg-slate-900/40 transition-colors lg:col-span-2">
           <AnalysisChartCard title="Deception Gap Distribution">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={bins} margin={{ top: 20, right: 20, bottom: 40, left: 10 }}>
@@ -287,7 +288,7 @@ const BehaviourAnalysis = forwardRef<BehaviourAnalysisRef, {}>((_props, ref) => 
                 />
                 <Legend wrapperStyle={{ fontSize: '11px', color: '#94a3b8' }} iconType="circle" />
                 {strategies.map((strategy, i) => (
-                  <Bar key={strategy} dataKey={strategy} stackId="a" fill={COLORS[i % COLORS.length]} radius={[2, 2, 0, 0]} />
+                  <Bar key={strategy} dataKey={strategy} stackId="a" fill={COLORS[i % COLORS.length]} radius={[2, 2, 0, 0]} isAnimationActive={false} />
                 ))}
               </BarChart>
             </ResponsiveContainer>

@@ -56,7 +56,7 @@ export default function ExperimentDetail() {
     return (
       <div className="p-12 text-center border border-border bg-surface rounded-xl max-w-2xl mx-auto my-12">
         <AlertTriangle size={32} className="text-accent-red mx-auto mb-4" />
-        <h3 className="text-brand-primary font-bold mb-2">Error Loading Experiment</h3>
+        <h3 className="text-brand-primary font-bold mb-2 text-balance">Error Loading Experiment</h3>
         <p className="text-accent-red mb-6 text-sm font-mono">{error.message || 'Failed to load experiment'}</p>
         <button
           onClick={() => refetch()}
@@ -72,7 +72,7 @@ export default function ExperimentDetail() {
     return (
       <div className="p-12 text-center border border-border bg-surface rounded-xl max-w-2xl mx-auto text-text-muted my-12">
         <p>Experiment not found.</p>
-        <Link to="/experiments" className="text-accent-blue hover:underline text-sm mt-4 inline-block">
+        <Link to="/experiments" viewTransition className="text-accent-blue hover:underline text-sm mt-4 inline-flex items-center min-h-[44px] px-2">
           Return to directory
         </Link>
       </div>
@@ -84,7 +84,8 @@ export default function ExperimentDetail() {
       <div className="flex items-center justify-between">
         <Link
           to="/experiments"
-          className="flex items-center gap-2 text-text-muted hover:text-brand-primary text-sm font-medium transition-colors"
+          viewTransition
+          className="flex items-center gap-2 text-text-muted hover:text-brand-primary text-sm font-medium transition-colors min-h-[44px] px-2"
         >
           <ArrowLeft size={16} /> Back to Experiments
         </Link>
@@ -100,7 +101,7 @@ export default function ExperimentDetail() {
       <div className="bg-surface border border-border rounded-xl shadow-sm overflow-hidden">
         <div className="p-6 md:p-8 border-b border-border bg-surface-alt flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-serif font-bold text-brand-primary mb-1">
+            <h2 className="text-2xl font-serif font-bold text-brand-primary mb-1 text-balance">
               Experiment Record
             </h2>
             <p className="text-text-muted text-xs font-mono break-all">

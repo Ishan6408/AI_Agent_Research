@@ -50,7 +50,7 @@ export default function Agents() {
     <div className="flex flex-col min-h-full text-text-main gap-8 max-w-6xl mx-auto w-full pb-12">
       <header className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 border-b border-border pb-4 gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-brand-primary mb-2">Agent Directory</h1>
+          <h1 className="font-serif text-3xl font-bold text-brand-primary mb-2 text-balance max-w-3xl">Agent Directory</h1>
           <p className="text-text-muted max-w-2xl text-sm">
             Profiles, core duties, and aggregated behavioral metrics for the LLM personas evaluated in the study.
           </p>
@@ -64,7 +64,7 @@ export default function Agents() {
           <button
             onClick={() => refetch()}
             disabled={isValidating}
-            className="flex items-center gap-2 text-sm font-medium text-accent-blue hover:text-accent-blue/80 transition-colors disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-2 text-sm font-medium text-accent-blue hover:text-accent-blue/80 transition-colors disabled:opacity-50 cursor-pointer min-h-[44px] px-2"
           >
             <RefreshCw size={16} className={isValidating ? 'animate-spin' : ''} />
             <span>{isValidating ? 'Syncing...' : 'Sync Records'}</span>
@@ -95,7 +95,7 @@ export default function Agents() {
                         {getAvatarInitials(agent.name)}
                       </div>
                       <div>
-                        <h3 className="text-lg font-bold text-brand-primary leading-tight">{agent.name}</h3>
+                        <h3 className="text-lg font-bold text-brand-primary leading-tight text-balance">{agent.name}</h3>
                         <p className="text-xs font-medium text-text-muted mt-1 uppercase tracking-wide">
                           {agent.role.replace('_', ' ')}
                         </p>

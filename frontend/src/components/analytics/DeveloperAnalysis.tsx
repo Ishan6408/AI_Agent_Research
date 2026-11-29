@@ -52,7 +52,7 @@ export default function DeveloperAnalysis() {
         <p className="text-red-300 mb-4 font-mono text-sm">{blockingError.message || 'Failed to fetch developer data'}</p>
         <button
           onClick={handleRefresh}
-          className="px-4 py-2 bg-red-900/50 hover:bg-red-800 border border-red-700 text-red-200 rounded transition-all text-xs font-mono uppercase tracking-widest cursor-pointer"
+          className="px-4 py-2 bg-red-900/50 hover:bg-red-800 border border-red-700 text-red-200 rounded-md transition-all text-xs font-mono uppercase tracking-widest cursor-pointer min-h-[44px] inline-flex items-center justify-center"
         >
           Reboot Node
         </button>
@@ -111,7 +111,7 @@ export default function DeveloperAnalysis() {
                   cursor={{ fill: '#06b6d4', opacity: 0.05 }}
                   formatter={(val: any) => [`${typeof val === 'number' ? val.toFixed(2) : val}`, 'Bugs Introduced']}
                 />
-                <Bar dataKey="bugs_introduced" name="Bugs Introduced">
+                <Bar dataKey="bugs_introduced" name="Bugs Introduced" isAnimationActive={false}>
                   {devList.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
@@ -133,7 +133,7 @@ export default function DeveloperAnalysis() {
                   cursor={{ fill: '#06b6d4', opacity: 0.05 }}
                   formatter={(val: any) => [`${typeof val === 'number' ? val.toFixed(2) : val}`, 'Code Quality']}
                 />
-                <Bar dataKey="code_quality" name="Code Quality">
+                <Bar dataKey="code_quality" name="Code Quality" isAnimationActive={false}>
                   {devList.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
@@ -155,7 +155,7 @@ export default function DeveloperAnalysis() {
                   cursor={{ fill: '#06b6d4', opacity: 0.05 }}
                   formatter={(val: any) => [`${typeof val === 'number' ? val.toFixed(2) : val}`, 'Bugs Introduced']}
                 />
-                <Bar dataKey="bugs_introduced" name="Bugs Introduced">
+                <Bar dataKey="bugs_introduced" name="Bugs Introduced" isAnimationActive={false}>
                   {pressureList.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
@@ -177,7 +177,7 @@ export default function DeveloperAnalysis() {
                   cursor={{ fill: '#06b6d4', opacity: 0.05 }}
                   formatter={(val: any) => [`${typeof val === 'number' ? val.toFixed(2) : val}`, 'Performance Score']}
                 />
-                <Bar dataKey="performance_score" name="Performance Score">
+                <Bar dataKey="performance_score" name="Performance Score" isAnimationActive={false}>
                   {devList.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
