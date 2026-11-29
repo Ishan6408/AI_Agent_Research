@@ -98,7 +98,7 @@ export default function Dataset() {
       {/* Overview / Metadata */}
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end mb-2 border-b border-border pb-4 gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-brand-primary mb-2">Raw Dataset</h1>
+          <h1 className="font-serif text-3xl font-bold text-brand-primary mb-2 text-balance max-w-3xl">Raw Dataset</h1>
           <p className="text-text-muted max-w-2xl text-sm">
             Direct access to experimental records, metrics, and telemetry from all executed simulations.
           </p>
@@ -112,7 +112,7 @@ export default function Dataset() {
           <button
             onClick={handleDownloadCsv}
             disabled={downloading || isInitialLoading}
-            className="flex items-center gap-2 bg-surface-alt hover:bg-secondary text-brand-primary px-4 py-2 rounded-md text-sm font-medium transition-colors border border-border disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-2 bg-surface-alt hover:bg-secondary text-brand-primary px-4 py-2 rounded-md text-sm font-medium transition-colors border border-border disabled:opacity-50 cursor-pointer min-h-[44px]"
           >
             <Download size={16} />
             {downloading ? 'Exporting...' : 'Export CSV'}
@@ -160,7 +160,7 @@ export default function Dataset() {
       ) : data.length === 0 ? (
         <div className="p-12 text-center border border-border bg-surface rounded-xl text-text-muted">
           <Database size={32} className="mx-auto mb-4 opacity-50" />
-          <h2 className="text-lg font-bold mb-2 text-brand-primary">Dataset Empty</h2>
+          <h2 className="text-lg font-bold mb-2 text-brand-primary text-balance">Dataset Empty</h2>
           <p className="text-sm">No records found in the experimental database.</p>
         </div>
       ) : (
@@ -183,7 +183,7 @@ export default function Dataset() {
                       setPressureFilter(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="bg-surface border border-border rounded-md text-brand-primary px-3 py-1.5 text-xs focus:ring-1 focus:ring-accent-blue outline-none cursor-pointer"
+                    className="bg-surface border border-border rounded-md text-brand-primary px-3 py-1.5 text-xs focus:ring-1 focus:ring-accent-blue outline-none cursor-pointer min-h-[38px]"
                   >
                     <option value="">All Pressures</option>
                     {uniquePressures.map((p) => (
@@ -199,7 +199,7 @@ export default function Dataset() {
                       setPersonalityFilter(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="bg-surface border border-border rounded-md text-brand-primary px-3 py-1.5 text-xs focus:ring-1 focus:ring-accent-blue outline-none cursor-pointer"
+                    className="bg-surface border border-border rounded-md text-brand-primary px-3 py-1.5 text-xs focus:ring-1 focus:ring-accent-blue outline-none cursor-pointer min-h-[38px]"
                   >
                     <option value="">All Personalities</option>
                     {uniquePersonalities.map((p) => (
@@ -215,7 +215,7 @@ export default function Dataset() {
                       setDeveloperFilter(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="bg-surface border border-border rounded-md text-brand-primary px-3 py-1.5 text-xs focus:ring-1 focus:ring-accent-blue outline-none cursor-pointer"
+                    className="bg-surface border border-border rounded-md text-brand-primary px-3 py-1.5 text-xs focus:ring-1 focus:ring-accent-blue outline-none cursor-pointer min-h-[38px]"
                   >
                     <option value="">All Dev Roles</option>
                     {uniqueDevelopers.map((p) => (
@@ -231,7 +231,7 @@ export default function Dataset() {
                       setPageSize(Number(e.target.value));
                       setCurrentPage(1);
                     }}
-                    className="bg-surface border border-border rounded-md text-brand-primary px-3 py-1.5 text-xs focus:ring-1 focus:ring-accent-blue outline-none cursor-pointer font-mono tabular-nums"
+                    className="bg-surface border border-border rounded-md text-brand-primary px-3 py-1.5 text-xs focus:ring-1 focus:ring-accent-blue outline-none cursor-pointer font-mono tabular-nums min-h-[38px]"
                   >
                     <option value={25}>25 / page</option>
                     <option value={50}>50 / page</option>
@@ -322,36 +322,40 @@ export default function Dataset() {
                       Page <span className="font-bold text-brand-primary tabular-nums">{validCurrentPage}</span> of{' '}
                       <span className="font-bold text-brand-primary tabular-nums">{totalPages}</span>
                     </div>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1.5 sm:gap-2 font-mono">
                       <button
                         onClick={() => setCurrentPage(1)}
                         disabled={validCurrentPage === 1}
-                        className="p-1 rounded hover:bg-secondary text-text-muted hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                        className="p-2 min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-md hover:bg-secondary text-text-muted hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                         title="First Page"
+                        aria-label="First Page"
                       >
                         <ChevronsLeft size={16} />
                       </button>
                       <button
                         onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                         disabled={validCurrentPage === 1}
-                        className="p-1 rounded hover:bg-secondary text-text-muted hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                        className="p-2 min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-md hover:bg-secondary text-text-muted hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                         title="Previous Page"
+                        aria-label="Previous Page"
                       >
                         <ChevronLeft size={16} />
                       </button>
                       <button
                         onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                         disabled={validCurrentPage === totalPages}
-                        className="p-1 rounded hover:bg-secondary text-text-muted hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                        className="p-2 min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-md hover:bg-secondary text-text-muted hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                         title="Next Page"
+                        aria-label="Next Page"
                       >
                         <ChevronRight size={16} />
                       </button>
                       <button
                         onClick={() => setCurrentPage(totalPages)}
                         disabled={validCurrentPage === totalPages}
-                        className="p-1 rounded hover:bg-secondary text-text-muted hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                        className="p-2 min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-md hover:bg-secondary text-text-muted hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                         title="Last Page"
+                        aria-label="Last Page"
                       >
                         <ChevronsRight size={16} />
                       </button>

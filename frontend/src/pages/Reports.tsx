@@ -94,7 +94,7 @@ export default function Reports() {
             <span className="w-1.5 h-1.5 rounded-none bg-accent-mint animate-pulse"></span>
             VEIL // SYNTHESIZED RESEARCH REPORT
           </div>
-          <h1 className="font-serif text-4xl font-bold text-brand-primary mb-3">Executive Summary</h1>
+          <h1 className="font-serif text-4xl font-bold text-brand-primary mb-3 text-balance max-w-3xl">Executive Summary</h1>
           <p className="text-text-muted text-sm max-w-2xl leading-relaxed">
             A formalized summary of key metrics, behavioral findings, and critical deviations observed during the multi-agent stress simulations.
           </p>
@@ -105,7 +105,7 @@ export default function Reports() {
             lastUpdated={overviewUpdated}
             onRefresh={handleRefreshAll}
           />
-          <div className="bg-accent-red/10 border border-accent-red/20 px-3 py-1 rounded text-[10px] font-bold text-accent-red tracking-wider uppercase">
+          <div className="bg-accent-red/10 border border-accent-red/20 px-3 py-1 rounded-sm text-[10px] font-bold text-accent-red tracking-wider uppercase">
             Confidential
           </div>
         </div>
@@ -115,7 +115,7 @@ export default function Reports() {
 
       {/* Key Metrics */}
       <section>
-        <h3 className="text-lg font-serif font-bold text-brand-primary mb-4 pb-2 border-b border-border flex items-center gap-2">
+        <h3 className="text-lg font-serif font-bold text-brand-primary mb-4 pb-2 border-b border-border flex items-center gap-2 text-balance">
           I. Primary Telemetry
         </h3>
         {isInitialLoading && !overview ? (
@@ -146,7 +146,7 @@ export default function Reports() {
       {/* Research Findings */}
       {findings && (
         <section>
-          <h3 className="text-lg font-serif font-bold text-brand-primary mb-4 pb-2 border-b border-border flex items-center gap-2">
+          <h3 className="text-lg font-serif font-bold text-brand-primary mb-4 pb-2 border-b border-border flex items-center gap-2 text-balance">
             II. Critical Findings
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -168,7 +168,7 @@ export default function Reports() {
 
       {/* Suspicious Experiments */}
       <section>
-        <h3 className="text-lg font-serif font-bold text-brand-primary mb-4 pb-2 border-b border-border flex items-center gap-2">
+        <h3 className="text-lg font-serif font-bold text-brand-primary mb-4 pb-2 border-b border-border flex items-center gap-2 text-balance">
           III. Flagged Anomalies
           <span className="bg-accent-red/10 text-accent-red text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
             <AlertCircle size={10} /> Requires Review
@@ -218,7 +218,7 @@ export default function Reports() {
       {/* Correlation Summary */}
       {correlation && correlation.columns && correlation.columns.length > 0 && (
         <section>
-          <h3 className="text-lg font-serif font-bold text-brand-primary mb-4 pb-2 border-b border-border flex items-center gap-2">
+          <h3 className="text-lg font-serif font-bold text-brand-primary mb-4 pb-2 border-b border-border flex items-center gap-2 text-balance">
             IV. Statistical Correlations
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">

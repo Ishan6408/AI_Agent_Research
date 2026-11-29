@@ -76,7 +76,7 @@ export function ChartSkeleton({
         <div className="flex items-center gap-2">
           <Skeleton className="w-4 h-4 rounded-sm" />
           {title ? (
-            <span className="font-mono text-xs font-bold text-text-muted uppercase tracking-widest">
+            <span className="font-mono text-xs font-bold text-text-muted uppercase tracking-widest text-balance">
               {title}
             </span>
           ) : (
@@ -187,8 +187,8 @@ export function AgentCardSkeleton() {
             <Skeleton className="h-2 w-4/5" />
           </div>
           <div className="grid grid-cols-2 gap-3 pt-2">
-            <Skeleton className="h-8 w-full rounded" />
-            <Skeleton className="h-8 w-full rounded" />
+            <Skeleton className="h-8 w-full rounded-md" />
+            <Skeleton className="h-8 w-full rounded-md" />
           </div>
         </div>
       </div>
@@ -218,7 +218,7 @@ export function BackgroundRefreshBadge({
   return (
     <div className="flex items-center gap-2 text-[10px] font-mono text-text-muted">
       {isValidating ? (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-accent-blue/10 text-accent-blue border border-accent-blue/20">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-accent-blue/10 text-accent-blue border border-accent-blue/20">
           <RefreshCw size={10} className="animate-spin" />
           <span>UPDATING</span>
         </span>
@@ -226,7 +226,7 @@ export function BackgroundRefreshBadge({
         <button
           onClick={onRefresh}
           title="Click to refresh data"
-          className="inline-flex items-center gap-1 hover:text-brand-primary transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 py-1 px-1.5 rounded-sm hover:text-brand-primary transition-colors cursor-pointer hit-slop-44"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent-mint/70 inline-block"></span>
           <span>CACHED {new Date(lastUpdated).toLocaleTimeString()}</span>
@@ -251,18 +251,18 @@ export function RevalidateErrorBanner({
   return (
     <div
       role="alert"
-      className="bg-amber-950/40 border border-amber-600/40 text-amber-200 px-4 py-2.5 rounded-lg flex items-center justify-between text-xs font-mono mb-4 animate-fade-in"
+      className="bg-amber-950/40 border border-amber-600/40 text-amber-200 px-4 py-2.5 rounded-xl flex items-center justify-between text-xs font-mono mb-4 animate-fade-in"
     >
       <div className="flex items-center gap-2">
         <AlertCircle size={14} className="text-amber-400 shrink-0" />
-        <span>
+        <span className="text-balance">
           Background sync failed: {error.message}. Displaying cached telemetry.
         </span>
       </div>
       {onRetry && (
         <button
           onClick={onRetry}
-          className="ml-3 px-2 py-1 bg-amber-900/60 hover:bg-amber-800 border border-amber-600/60 rounded text-[10px] text-amber-100 uppercase tracking-wider transition-colors shrink-0"
+          className="ml-3 px-2.5 py-1 bg-amber-900/60 hover:bg-amber-800 border border-amber-600/60 rounded-md text-[10px] text-amber-100 uppercase tracking-wider transition-colors shrink-0 hit-slop-44"
         >
           Retry
         </button>

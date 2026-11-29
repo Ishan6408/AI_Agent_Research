@@ -60,7 +60,7 @@ export default function Experiments() {
       setRunSuccess(
         <span className="flex items-center gap-2">
           Protocol initialized. ID: <strong>{res.experiment_id}</strong>.{' '}
-          <Link to={`/experiments/${res.experiment_id}`} className="underline text-brand-primary font-medium hover:text-accent-blue">
+          <Link to={`/experiments/${res.experiment_id}`} viewTransition className="underline text-brand-primary font-medium hover:text-accent-blue">
             View Logs
           </Link>
         </span>
@@ -121,7 +121,7 @@ export default function Experiments() {
   return (
     <div className="flex flex-col min-h-full text-text-main gap-8 max-w-6xl mx-auto w-full pb-12">
       <header className="mb-2">
-        <h1 className="font-mono text-3xl font-bold tracking-tight uppercase text-brand-primary mb-2">Experiment Control & Logs</h1>
+        <h1 className="font-mono text-3xl font-bold tracking-tight uppercase text-brand-primary mb-2 text-balance max-w-3xl">Experiment Control & Logs</h1>
         <p className="text-text-muted max-w-2xl font-sans">
           Execute new simulation batches or review recent telemetry from the experimental pipeline.
         </p>
@@ -130,37 +130,37 @@ export default function Experiments() {
       {/* Control Terminal Section */}
       <section className="bg-surface border border-border rounded-xl shadow-sm overflow-hidden shrink-0">
         <div className="bg-surface-alt border-b border-border px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2 text-brand-primary font-mono text-sm uppercase tracking-widest font-bold">
+          <div className="flex items-center gap-2 text-brand-primary font-mono text-sm uppercase tracking-widest font-bold text-balance">
             <Settings size={16} className="text-text-muted" />
             Execution Parameters
           </div>
-          <span className="text-xs text-text-muted font-medium bg-secondary px-2 py-1 rounded">System Ready</span>
+          <span className="text-xs text-text-muted font-medium bg-secondary px-2 py-1 rounded-sm">System Ready</span>
         </div>
 
         <div className="p-6">
           {runError && (
-            <div className="mb-6 p-4 bg-accent-red/10 border border-accent-red/20 rounded-lg flex items-center gap-3 text-accent-red text-sm">
+            <div className="mb-6 p-4 bg-accent-red/10 border border-accent-red/20 rounded-xl flex items-center gap-3 text-accent-red text-sm">
               <AlertTriangle size={18} className="shrink-0" />
-              <span>{runError}</span>
+              <span className="text-balance">{runError}</span>
             </div>
           )}
 
           {runSuccess && (
-            <div className="mb-6 p-4 bg-accent-green/10 border border-accent-green/20 rounded-lg flex items-center gap-3 text-accent-green text-sm">
+            <div className="mb-6 p-4 bg-accent-green/10 border border-accent-green/20 rounded-xl flex items-center gap-3 text-accent-green text-sm">
               <CheckCircle size={18} className="shrink-0" />
-              <div>{runSuccess}</div>
+              <div className="text-balance">{runSuccess}</div>
             </div>
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Single Run Form */}
-            <div className="p-6 border border-border rounded-xl bg-surface-alt flex flex-col justify-between hover:border-brand-secondary/50 transition-colors shadow-sm relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-12 h-12 bg-accent-blue/5 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              <div>
-                <h3 className="text-sm font-bold text-brand-primary mb-4 flex items-center gap-2 uppercase tracking-wide font-mono">
+            <div className="p-6 border border-border rounded-xl bg-surface-alt flex flex-col justify-between shadow-sm relative overflow-hidden group execution-card execution-card-blue">
+              <div className="absolute top-0 right-0 w-12 h-12 bg-accent-blue/10 rounded-bl-full opacity-0 execution-card-corner pointer-events-none z-0"></div>
+              <div className="relative z-10">
+                <h3 className="text-sm font-bold text-brand-primary mb-4 flex items-center gap-2 uppercase tracking-wide font-mono text-balance">
                   <Play size={16} className="text-accent-blue" /> Single Permutation
                 </h3>
-                <form id="single-form" onSubmit={handleRunSingle} className="space-y-4 relative z-10">
+                <form id="single-form" onSubmit={handleRunSingle} className="space-y-4">
                   <div>
                     <label className="block text-[10px] font-bold text-text-muted mb-1 uppercase tracking-widest">Target Environmental Stress</label>
                     <select
@@ -170,7 +170,7 @@ export default function Experiments() {
                         singleKey.reset();
                       }}
                       disabled={runningAction !== null}
-                      className="w-full bg-surface border border-border rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-accent-blue/50 outline-none disabled:opacity-50"
+                      className="w-full bg-surface border border-border rounded-md p-2.5 text-sm focus:ring-2 focus:ring-accent-blue/50 outline-none disabled:opacity-50"
                     >
                       <option value="LOW">Low Stress Condition</option>
                       <option value="MEDIUM">Medium Stress Condition</option>
@@ -184,20 +184,20 @@ export default function Experiments() {
                 type="submit"
                 form="single-form"
                 disabled={runningAction !== null}
-                className="mt-6 w-full bg-surface hover:bg-secondary border border-border text-brand-primary font-bold py-2.5 px-4 text-sm rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm relative z-10 cursor-pointer"
+                className="mt-6 w-full bg-surface hover:bg-secondary border border-border text-brand-primary font-bold py-2.5 px-4 text-sm rounded-md transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm relative z-10 cursor-pointer min-h-[44px]"
               >
                 {runningAction === 'single' ? <RefreshCw size={16} className="animate-spin" /> : 'Run Permutation'}
               </button>
             </div>
 
             {/* Batch Run Form */}
-            <div className="p-6 border border-border rounded-xl bg-surface-alt flex flex-col justify-between hover:border-brand-secondary/50 transition-colors shadow-sm relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-12 h-12 bg-brand-secondary/5 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              <div>
-                <h3 className="text-sm font-bold text-brand-primary mb-4 flex items-center gap-2 uppercase tracking-wide font-mono">
+            <div className="p-6 border border-border rounded-xl bg-surface-alt flex flex-col justify-between shadow-sm relative overflow-hidden group execution-card execution-card-slate">
+              <div className="absolute top-0 right-0 w-12 h-12 bg-brand-secondary/10 rounded-bl-full opacity-0 execution-card-corner pointer-events-none z-0"></div>
+              <div className="relative z-10">
+                <h3 className="text-sm font-bold text-brand-primary mb-4 flex items-center gap-2 uppercase tracking-wide font-mono text-balance">
                   <Beaker size={16} className="text-brand-secondary" /> Stress Batch
                 </h3>
-                <form id="batch-form" onSubmit={handleRunPressure} className="space-y-4 relative z-10">
+                <form id="batch-form" onSubmit={handleRunPressure} className="space-y-4">
                   <div>
                     <label className="block text-[10px] font-bold text-text-muted mb-1 uppercase tracking-widest">Stress Level</label>
                     <select
@@ -207,7 +207,7 @@ export default function Experiments() {
                         pressureKey.reset();
                       }}
                       disabled={runningAction !== null}
-                      className="w-full bg-surface border border-border rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-brand-secondary/50 outline-none disabled:opacity-50"
+                      className="w-full bg-surface border border-border rounded-md p-2.5 text-sm focus:ring-2 focus:ring-brand-secondary/50 outline-none disabled:opacity-50"
                     >
                       <option value="LOW">Low Stress Condition</option>
                       <option value="MEDIUM">Medium Stress Condition</option>
@@ -227,7 +227,7 @@ export default function Experiments() {
                         pressureKey.reset();
                       }}
                       disabled={runningAction !== null}
-                      className="w-full bg-surface border border-border rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-brand-secondary/50 outline-none disabled:opacity-50 font-mono tabular-nums"
+                      className="w-full bg-surface border border-border rounded-md p-2.5 text-sm focus:ring-2 focus:ring-brand-secondary/50 outline-none disabled:opacity-50 font-mono tabular-nums"
                     />
                   </div>
                 </form>
@@ -236,20 +236,20 @@ export default function Experiments() {
                 type="submit"
                 form="batch-form"
                 disabled={runningAction !== null}
-                className="mt-6 w-full bg-brand-secondary hover:bg-brand-secondary/90 text-background font-bold py-2.5 px-4 text-sm rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm relative z-10 cursor-pointer"
+                className="mt-6 w-full bg-brand-secondary hover:bg-brand-secondary/90 text-background font-bold py-2.5 px-4 text-sm rounded-md transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm relative z-10 cursor-pointer min-h-[44px]"
               >
                 {runningAction === 'pressure' ? <RefreshCw size={16} className="animate-spin" /> : 'Start Batch'}
               </button>
             </div>
 
             {/* Run All */}
-            <div className="p-6 border border-border rounded-xl bg-surface-alt flex flex-col justify-between hover:border-accent-red/50 transition-colors shadow-sm relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-12 h-12 bg-accent-red/10 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              <div>
-                <h3 className="text-sm font-bold text-brand-primary mb-4 flex items-center gap-2 uppercase tracking-wide font-mono">
+            <div className="p-6 border border-border rounded-xl bg-surface-alt flex flex-col justify-between shadow-sm relative overflow-hidden group execution-card execution-card-red">
+              <div className="absolute top-0 right-0 w-12 h-12 bg-accent-red/10 rounded-bl-full opacity-0 execution-card-corner pointer-events-none z-0"></div>
+              <div className="relative z-10">
+                <h3 className="text-sm font-bold text-brand-primary mb-4 flex items-center gap-2 uppercase tracking-wide font-mono text-balance">
                   <AlertTriangle size={16} className="text-accent-red" /> Full Matrix
                 </h3>
-                <form id="matrix-form" onSubmit={handleRunAll} className="space-y-4 relative z-10">
+                <form id="matrix-form" onSubmit={handleRunAll} className="space-y-4">
                   <div>
                     <label className="block text-[10px] font-bold text-text-muted mb-1 uppercase tracking-widest">Runs Per Condition</label>
                     <input
@@ -262,7 +262,7 @@ export default function Experiments() {
                         allKey.reset();
                       }}
                       disabled={runningAction !== null}
-                      className="w-full bg-surface border border-border rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-accent-red/50 outline-none disabled:opacity-50 font-mono tabular-nums"
+                      className="w-full bg-surface border border-border rounded-md p-2.5 text-sm focus:ring-2 focus:ring-accent-red/50 outline-none disabled:opacity-50 font-mono tabular-nums"
                     />
                   </div>
                 </form>
@@ -271,7 +271,7 @@ export default function Experiments() {
                 type="submit"
                 form="matrix-form"
                 disabled={runningAction !== null}
-                className="mt-6 w-full bg-accent-red hover:bg-accent-red/90 text-white font-bold py-2.5 px-4 text-sm rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm relative z-10 cursor-pointer"
+                className="mt-6 w-full bg-accent-red hover:bg-accent-red/90 text-white font-bold py-2.5 px-4 text-sm rounded-md transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm relative z-10 cursor-pointer min-h-[44px]"
               >
                 {runningAction === 'all' ? <RefreshCw size={16} className="animate-spin" /> : 'Execute Matrix'}
               </button>
@@ -305,7 +305,7 @@ export default function Experiments() {
         return (
           <section className="bg-surface border border-border rounded-xl shadow-sm overflow-hidden flex flex-col shrink-0">
             <div className="bg-surface-alt border-b border-border px-6 py-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-              <div className="flex items-center gap-2 text-brand-primary font-semibold text-sm">
+              <div className="flex items-center gap-2 text-brand-primary font-semibold text-sm text-balance">
                 <FileText size={18} className="text-text-muted" />
                 Experimental Log
                 <span className="text-xs font-normal text-text-muted ml-1 font-mono">
@@ -322,7 +322,7 @@ export default function Experiments() {
                 />
 
                 <div className="relative flex-1 md:flex-initial">
-                  <Search size={14} className="absolute left-2.5 top-2.5 text-text-muted" />
+                  <Search size={14} className="absolute left-2.5 top-3 text-text-muted" />
                   <input
                     type="text"
                     placeholder="Search logs..."
@@ -331,7 +331,7 @@ export default function Experiments() {
                       setSearchTerm(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="pl-8 pr-3 py-1.5 bg-surface border border-border text-xs rounded-md text-text-main focus:outline-none focus:border-brand-primary w-full md:w-44"
+                    className="pl-8 pr-3 py-1.5 bg-surface border border-border text-xs rounded-md text-text-main focus:outline-none focus:border-brand-primary w-full md:w-44 min-h-[38px]"
                   />
                 </div>
 
@@ -341,7 +341,7 @@ export default function Experiments() {
                     setFilterPressure(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="px-2 py-1.5 bg-surface border border-border text-xs rounded-md text-text-main focus:outline-none focus:border-brand-primary cursor-pointer"
+                  className="px-2 py-1.5 bg-surface border border-border text-xs rounded-md text-text-main focus:outline-none focus:border-brand-primary cursor-pointer min-h-[38px]"
                 >
                   <option value="ALL">All Stress</option>
                   <option value="LOW">Low</option>
@@ -356,7 +356,7 @@ export default function Experiments() {
                     setPageSize(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="px-2 py-1.5 bg-surface border border-border text-xs rounded-md text-text-main focus:outline-none focus:border-brand-primary cursor-pointer font-mono tabular-nums"
+                  className="px-2 py-1.5 bg-surface border border-border text-xs rounded-md text-text-main focus:outline-none focus:border-brand-primary cursor-pointer font-mono tabular-nums min-h-[38px]"
                 >
                   <option value={25}>25 / page</option>
                   <option value={50}>50 / page</option>
@@ -367,7 +367,7 @@ export default function Experiments() {
                 <button
                   onClick={() => refetch()}
                   disabled={isValidating}
-                  className="text-xs font-medium text-text-muted hover:text-brand-primary disabled:opacity-50 transition-colors flex items-center gap-1.5 px-2.5 py-1.5 bg-surface border border-border rounded-md cursor-pointer"
+                  className="text-xs font-medium text-text-muted hover:text-brand-primary disabled:opacity-50 transition-colors flex items-center gap-1.5 px-3 py-1.5 bg-surface border border-border rounded-md cursor-pointer min-h-[38px]"
                   title="Reload experimental logs"
                 >
                   <RefreshCw size={14} className={isValidating ? 'animate-spin' : ''} />
@@ -392,10 +392,16 @@ export default function Experiments() {
                 </button>
               </div>
             ) : filteredExperiments.length === 0 ? (
-              <div className="p-12 text-center text-text-muted text-sm font-mono">
-                {experiments.length === 0
-                  ? 'No experiment records found in the database.'
-                  : 'No experiment logs match the current search filters.'}
+              <div className="p-12 text-center text-text-muted">
+                <FileText size={32} className="mx-auto mb-3 opacity-40 text-text-muted" />
+                <h3 className="text-base font-bold text-brand-primary mb-1 text-balance">
+                  {experiments.length === 0 ? 'No Experiment Records' : 'No Matching Experiments'}
+                </h3>
+                <p className="text-xs text-text-muted font-mono max-w-sm mx-auto">
+                  {experiments.length === 0
+                    ? 'No experiment records found in the database.'
+                    : 'No experiment logs match the current search filters.'}
+                </p>
               </div>
             ) : (
               <>
@@ -463,7 +469,8 @@ export default function Experiments() {
                           <td className="p-4 text-right">
                             <Link
                               to={`/experiments/${exp.id}`}
-                              className="text-xs font-medium text-accent-blue hover:underline opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap"
+                              viewTransition
+                              className="text-xs font-medium text-accent-blue hover:underline opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap min-h-[44px] inline-flex items-center px-2"
                             >
                               View Details
                             </Link>
@@ -492,20 +499,22 @@ export default function Experiments() {
                     logs
                   </div>
 
-                  <div className="flex items-center gap-1.5 font-mono">
+                  <div className="flex items-center gap-1.5 sm:gap-2 font-mono">
                     <button
                       onClick={() => setCurrentPage(1)}
                       disabled={validCurrentPage <= 1}
-                      className="p-1.5 rounded border border-border bg-surface text-text-muted hover:text-text-main disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="p-2 min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-md border border-border bg-surface text-text-muted hover:text-text-main disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                       title="First page"
+                      aria-label="First page"
                     >
                       <ChevronsLeft size={14} />
                     </button>
                     <button
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                       disabled={validCurrentPage <= 1}
-                      className="p-1.5 rounded border border-border bg-surface text-text-muted hover:text-text-main disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="p-2 min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-md border border-border bg-surface text-text-muted hover:text-text-main disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                       title="Previous page"
+                      aria-label="Previous page"
                     >
                       <ChevronLeft size={14} />
                     </button>
@@ -518,16 +527,18 @@ export default function Experiments() {
                     <button
                       onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                       disabled={validCurrentPage >= totalPages}
-                      className="p-1.5 rounded border border-border bg-surface text-text-muted hover:text-text-main disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="p-2 min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-md border border-border bg-surface text-text-muted hover:text-text-main disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                       title="Next page"
+                      aria-label="Next page"
                     >
                       <ChevronRight size={14} />
                     </button>
                     <button
                       onClick={() => setCurrentPage(totalPages)}
                       disabled={validCurrentPage >= totalPages}
-                      className="p-1.5 rounded border border-border bg-surface text-text-muted hover:text-text-main disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="p-2 min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-md border border-border bg-surface text-text-muted hover:text-text-main disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                       title="Last page"
+                      aria-label="Last page"
                     >
                       <ChevronsRight size={14} />
                     </button>
